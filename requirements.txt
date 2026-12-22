@@ -1,0 +1,6 @@
+websocket-client>=1.7
+Pillow>=10.0
+pystray>=0.19
+# Optional for local speech-to-text transcription:
+# funasr>=1.1
+# torch>=2.1

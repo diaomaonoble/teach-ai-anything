@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+sessions/
+_rec_browser_profile/
+*.mp4
+*.m4a
+*.wav
+.env

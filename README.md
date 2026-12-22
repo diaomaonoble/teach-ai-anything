@@ -1,0 +1,66 @@
+# Teach AI Anything (教 AI 一切)
+
+> **Stop spending 3 hours writing 5,000-word prompts to explain a web workflow.**  
+> **Show it ONCE on screen while talking out loud — Teach AI Anything captures your clicks, hovers, DOM selectors, live XHR/Fetch APIs, response schemas, and millisecond-aligned voice narration, then compiles an AI-executable playbook automatically.**
+>
+> **别再费劲写几千字提示词教 AI 操作网页了——自己边演示边说一遍，它把点击、悬停、语音讲解、底层接口与字段字典全部毫秒对齐，直接把任何网页工作流「一键教会」Claude / Antigravity / Cursor / Hermes！**
+
+```text
+Human Demonstrates Once (Click + Hover + Talk Out Loud)
+                        │
+   ┌────────────────────┼────────────────────┐
+   ▼                    ▼                    ▼
+Isolated CDP Browser  4K-Crisp FFmpeg     Optional Deferred ASR
+(Zero impact on your  (Single-process AV, (Record light on laptop,
+ daily browser; multi  15fps CFR lock,     retranscribe on GPU PC
+ tab auto-tracking)    mic loudnorm+limit) via 1-click script)
+   │                    │                    │
+   └────────────────────┼────────────────────┘
+                        ▼
+        Millisecond-Aligned AI Handoff Bundle
+   ├── report.md            ← Give this directly to ANY AI Agent!
+   ├── timeline.html        ← Interactive human review timeline
+   ├── api_contract.json    ← Every API method, status, query & payload shape
+   ├── field_dictionary.json← Auto-inferred response fields & types
+   ├── events.jsonl         ← Full-fidelity raw interaction stream
+   └── av.mp4 + transcript  ← Video + sentence-level timestamped transcript
+```
+
+## Why It Beats Screen Recordings & Plain Browser Recorders
+
+| Pain Point | Typical Screen Recorder | Chrome DevTools Recorder | **Teach AI Anything** |
+|---|---|---|---|
+| Captures **WHY** you clicked (voice narration) | Video only (AI can't parse fast) | ❌ No audio | ✅ Millisecond-aligned voice ↔ click ↔ API |
+| Captures hidden **XHR/Fetch APIs & field schemas** | ❌ Pixels only | ❌ DOM only | ✅ Full `api_contract.json` + `field_dictionary.json` |
+| Works on **4K / 225% DPI** Windows laptops | Often blurry / downscaled | N/A | ✅ Per-Monitor V2 DPI-aware native resolution |
+| Survives **long 1–2 hour sessions** | Breaks on sleep / misclick close | Fragile | ✅ Anti-sleep keepalive + tray protection + 15s watchdog |
+| Works on **weak office laptops** | Heavy | Light | ✅ Deferred transcription handoff (`run_retranscribe.bat`) |
+| Protects your **daily browser** | N/A | Shares profile | ✅ Dedicated isolated profile & PID-exact cleanup |
+
+## Quick Start (Windows 10/11)
+
+```bash
+git clone https://github.com/diaomaonoble/teach-ai-anything.git
+cd teach-ai-anything
+pip install -r requirements.txt
+
+# Launch the 3-step GUI (requires Edge/Chrome + ffmpeg in PATH)
+run_teach_ai.bat
+```
+
+### 3-Step Workflow
+1. **Open Demo Browser**: Launches an isolated Edge/Chrome window (never touches your personal browser). Navigate to ANY web app (ERP, SaaS dashboard, cloud console, admin panel, e-commerce backend) and log in.
+2. **Test Mic & Pick Window**: One-click 3-second mic check (built-in highpass + loudnorm + limiter) and optional domain glossary keywords for sharper transcription.
+3. **Demonstrate & Stop**: Operate naturally across multiple tabs while explaining out loud → Stop → Hand the generated `sessions/<timestamp>/report.md` + `api_contract.json` to your AI!
+
+*(Optional: set `TEACH_AI_START_URL=https://your-app.com` to open your favorite site automatically, or `TEACH_AI_ALLOWED_HOSTS=app.example.com,api.example.com` to scope network capture strictly to specific domains.)*
+
+> **录完之后怎么把材料喂给 AI 让它直接学会干活？** 直接复制 [PROMPTS_FOR_AI.md](./PROMPTS_FOR_AI.md) 里的黄金提示词！
+
+## Honest Boundaries
+- Captures browser-side DOM events and HTTP/XHR/Fetch traffic only (cannot see server-side internal SQL or backend cron jobs).
+- Built-in privacy scrubber redacts GUIDs, emails, and phone numbers in labels, **but always review `sessions/` before sharing bundles externally** (especially if your screen showed sensitive business data).
+- Tested on Windows 10/11 x64 with Chrome/Edge + FFmpeg.
+
+## License
+MIT
