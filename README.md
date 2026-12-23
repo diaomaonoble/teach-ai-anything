@@ -1,5 +1,7 @@
 # Teach AI Anything (教 AI 一切)
 
+![Teach AI Anything — Show a Web Workflow Once, Auto-Compile an AI-Executable Playbook](./docs/preview_hero.png)
+
 <!-- DIRECT_DOWNLOAD_START -->
 ## 📦 官方免 Git 直链下载（国内朋友可直接下载压缩包，带防篡改 SHA-256 校验）
 
@@ -72,6 +74,11 @@ run_teach_ai.bat
 - Captures browser-side DOM events and HTTP/XHR/Fetch traffic only (cannot see server-side internal SQL or backend cron jobs).
 - Built-in privacy scrubber redacts GUIDs, emails, and phone numbers in labels, **but always review `sessions/` before sharing bundles externally** (especially if your screen showed sensitive business data).
 - Tested on Windows 10/11 x64 with Chrome/Edge + FFmpeg.
+
+## ⭐ 支持与交流
+
+如果「边演示边说一遍就教会 AI」帮你省下了写几千字提示词的时间，欢迎顺手点一下右上角的 **⭐ Star** 收藏防走丢，也让更多正在折腾网页自动化的朋友看到！  
+遇到适配问题或有新想法，欢迎随时提 [Issue](https://github.com/diaomaonoble/teach-ai-anything/issues) 或 PR。
 
 ## License
 MIT

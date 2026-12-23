@@ -53,3 +53,7 @@
    python src/retranscribe.py "<会话目录>" <可选：逗号分隔的业务专有名词>
 2. 跑完后核对目录内已生成 `transcript.json`，且 `report.md` 与 `timeline.html` 已更新为带句级时间戳讲解的完整版。
 ```
+
+---
+
+> ⭐ **跑通后觉得好用？** 欢迎顺手给仓库 [diaomaonoble/teach-ai-anything](https://github.com/diaomaonoble/teach-ai-anything) 点个右上角 **Star** 收藏防走丢，后续发新版也方便回来下载！
